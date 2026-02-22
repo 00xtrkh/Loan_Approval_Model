@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Approval Prediction System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo-section">
+                <img src="{{ url_for('static', filename='images/school_logo.png') }}" alt="School Logo" class="logo" onerror="this.style.display='none'">
+                <div class="project-info">
+                    <h1 class="project-title">Loan Approval Prediction System</h1>
+                    <p class="subtitle">Machine Learning Based Decision Support</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Form Section -->
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Loan Application Form</h2>
+                <p>Please fill in all the required information</p>
+            </div>
+
+            <form action="/predict" method="POST" class="loan-form">
+                <!-- Personal Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title">Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="Dependants_namber">Number of Dependents <span class="required">*</span></label>
+                            <select id="Dependants_namber" name="Dependants_namber" required>
+                                <option value="">Select Dependents</option>
+                                <option value="0">0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3+">3+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Education">Education Level <span class="required">*</span></label>
+                            <select id="Education" name="Education" required>
+                                <option value="">Select Education</option>
+                                <option value="Graduate">Graduate</option>
+                                <option value="Not Graduate">Not Graduate</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Self_Employed">Self Employed <span class="required">*</span></label>
+                            <select id="Self_Employed" name="Self_Employed" required>
+                                <option value="">Select Employment</option>
+                                <option value="Yes">Yes</option>
+                                <option value="No">No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title">Financial Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="Annula_Income">Annual Income ($) <span class="required">*</span></label>
+                            <input type="number" id="Annula_Income" name="Annula_Income" 
+                                   placeholder="e.g., 60000" min="0" step="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Loan_Amount">Loan Amount ($) <span class="required">*</span></label>
+                            <input type="number" id="Loan_Amount" name="Loan_Amount" 
+                                   placeholder="e.g., 150000" min="0" step="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Loan_Period_Months">Loan Period (Months) <span class="required">*</span></label>
+                            <input type="number" id="Loan_Period_Months" name="Loan_Period_Months" 
+                                   placeholder="e.g., 360" min="0" step="1" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Asset Information Section -->
+                <div class="form-section">
+                    <h3 class="section-title">Asset & Credit Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="Credit_Score">Credit Score (300-900) <span class="required">*</span></label>
+                            <input type="number" id="Credit_Score" name="Credit_Score" 
+                                   placeholder="e.g., 750" min="300" max="900" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Residential_Assets">Residential Assets Value ($) <span class="required">*</span></label>
+                            <input type="number" id="Residential_Assets" name="Residential_Assets" 
+                                   placeholder="e.g., 200000" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Commercial_Assets">Commercial Assets Value ($) <span class="required">*</span></label>
+                            <input type="number" id="Commercial_Assets" name="Commercial_Assets" 
+                                   placeholder="e.g., 150000" min="0" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="Luxury_Assets">Luxury Assets Value ($) <span class="required">*</span></label>
+                            <input type="number" id="Luxury_Assets" name="Luxury_Assets" 
+                                   placeholder="e.g., 50000" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="Bank_Assets">Bank Assets Value ($) <span class="required">*</span></label>
+                            <input type="number" id="Bank_Assets" name="Bank_Assets" 
+                                   placeholder="e.g., 100000" min="0" required>
+                        </div>
+                         <div class="form-group" style="visibility: hidden;">
+                            <!-- Hidden field to maintain grid structure -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">
+                        <span class="btn-text">Predict Loan Approval</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                    <button type="reset" class="btn-reset">Clear Form</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="footer-title">&copy; 2025 ENSET - Machine Learning Project</p>
+                <p class="footer-subtitle">Loan Approval Prediction System</p>
+                <div class="student-names">
+                    <p class="students-label">Developed by:</p>
+                    <p class="student-list">ZOUHARI Dyae errahmane • KHOUMRI Tarik • SAMY AYOUB • MONTAKI Souhaib</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Form validation and enhancement
+        document.querySelector('.loan-form').addEventListener('submit', function(e) {
+            const submitBtn = document.querySelector('.btn-submit');
+            submitBtn.innerHTML = '<span class="btn-text">Processing...</span>';
+            submitBtn.disabled = true;
+        });
+
+        // Add input formatting
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', function(e) {
+                if (this.value < 0) this.value = 0;
+            });
+        });
+    </script>
+</body>
+</html>
